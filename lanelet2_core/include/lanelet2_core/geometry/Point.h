@@ -22,21 +22,21 @@ BOOST_GEOMETRY_REGISTER_POINT_2D_CONST(lanelet::ConstPoint2d, double, cs::cartes
 BOOST_GEOMETRY_REGISTER_POINT_3D(lanelet::Point3d, double, cs::cartesian, x(), y(), z())
 BOOST_GEOMETRY_REGISTER_POINT_3D_CONST(lanelet::ConstPoint3d, double, cs::cartesian, x(), y(), z())
 
-namespace boost {
-namespace geometry {
-// Help boost with type deduction for proxies
-template <typename Policy>
-struct robust_point_type<const lanelet::BasicPoint2d, Policy> {
-  using type = lanelet::BasicPoint2d;  // NOLINT
-};
+// namespace boost {
+// namespace geometry {
+// // Help boost with type deduction for proxies
+// template <typename Policy>
+// struct robust_point_type<const lanelet::BasicPoint2d, Policy> {
+//   using type = lanelet::BasicPoint2d;  // NOLINT
+// };
 
-template <>
-struct robust_point_type<const lanelet::BasicPoint2d, detail::no_rescale_policy> {
-  using type = lanelet::BasicPoint2d;  // NOLINT
-};
+// template <>
+// struct robust_point_type<const lanelet::BasicPoint2d, detail::no_rescale_policy> {
+//   using type = lanelet::BasicPoint2d;  // NOLINT
+// };
 
-}  // namespace geometry
-}  // namespace boost
+// }  // namespace geometry
+// }  // namespace boost
 
 namespace lanelet {
 namespace geometry {
